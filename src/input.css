@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+    /* Colors */
+  --color-nirmal-ivory: #FDFBF7;
+  --color-nirmal-cream: #F5EFE6;
+  --color-nirmal-bhagwa: #D95D1E;
+  --color-nirmal-bhagwa-dark: #B54712;
+  --color-nirmal-gold: #FFCC00;
+  --color-nirmal-umber: #231F20;
+  --color-nirmal-muted: #5C5552;
+  --color-nirmal-border: #E6DCCF;
+
+  /* Custom Fonts */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-gurmukhi: "Noto Sans Gurmukhi", sans-serif;
+}
+
+@layer base {
+    * {
+        @apply box-border;
+    }
+
+    body {
+        scroll-behavior: smooth;
+        background-color: var(--color-nirmal-gold);
+        color: var(--color-nirmal-umber);
+        font-family: var(--font-sans);
+    }
+
+}
+
+@layer components {
+    /* Navigation Bar */
+    .navbar {
+        @apply flex justify-between sticky top-0 border-b z-50 w-full h-20 px-5 py-1;
+    }
+
+    .nav-item {
+        @apply w-18 text-2xl inline-block;
+    }
+
+    .navlinks {
+        @apply hidden;
+    }
+
+    .hero {
+        @apply w-full h-162;
+    }
+    
+    .hero-img {
+        @apply w-full h-full object-cover object-center brightness-50;
+    }
+
+    .main-text {
+        @apply  absolute top-20 p-4 left-[21vw];
+    }
+
+    .main-text h1 {
+        @apply text-nirmal-gold text-4xl block text-center leading-snug;
+    }
+}
