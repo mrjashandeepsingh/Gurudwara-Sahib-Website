@@ -6,14 +6,14 @@
   --color-nirmal-cream: #F5EFE6;
   --color-nirmal-bhagwa: #D95D1E;
   --color-nirmal-bhagwa-dark: #B54712;
-  --color-nirmal-gold: #FFCC00;
+  --color-nirmal-gold: #f5c400;
   --color-nirmal-umber: #231F20;
   --color-nirmal-muted: #5C5552;
   --color-nirmal-border: #E6DCCF;
 
   /* Custom Fonts */
   --font-sans: "Plus Jakarta Sans", sans-serif;
-  --font-gurmukhi: "Noto Sans Gurmukhi", sans-serif;
+  --font-gurmukhi: 'Noto Sans Gurmukhi' , sans-serif;
 }
 
 @layer base {
@@ -25,23 +25,34 @@
         scroll-behavior: smooth;
         background-color: var(--color-nirmal-gold);
         color: var(--color-nirmal-umber);
-        font-family: var(--font-sans);
+        font-family: var(--font-gurmukhi);
     }
 
 }
 
 @layer components {
+    .hide {
+        @apply hidden;
+    }
     /* Navigation Bar */
     .navbar {
-        @apply flex justify-between sticky top-0 border-b z-50 w-full h-20 px-5 py-1;
+        @apply flex justify-between sticky top-0 border-b z-50 w-full h-16 px-5 py-1;
     }
 
     .nav-item {
-        @apply w-18 text-2xl inline-block;
+        @apply w-14 text-2xl inline-block;
+    }
+
+    .navmenu-box {
+        @apply absolute w-full h-71 top-16 z-100 bg-nirmal-gold;
     }
 
     .navlinks {
-        @apply hidden;
+        @apply flex flex-col text-nirmal-umber;
+    }
+
+    .navlinks a {
+        @apply w-full border-b cursor-pointer border-b-yellow-600/30 text-2xl pl-5 p-3 inline-block;
     }
 
     .hero {
@@ -49,7 +60,7 @@
     }
     
     .hero-img {
-        @apply w-full h-full object-cover object-center brightness-50;
+        @apply w-full h-full object-cover object-center brightness-40;
     }
 
     .main-text {
@@ -57,6 +68,10 @@
     }
 
     .main-text h1 {
-        @apply text-nirmal-gold text-4xl block text-center leading-snug;
+        @apply  text-nirmal-gold text-4xl text-center leading-tight;
     }
-}
+
+    .main-text h3 {
+        @apply text-nirmal-gold w-53 text-2xl text-center leading-snug;
+    }
+}   
