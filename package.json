@@ -16,6 +16,7 @@
   "type": "commonjs",
   "dependencies": {
     "@libsql/client": "^0.15.15",
+    "@supabase/server": "^1.10.0",
     "@supabase/supabase-js": "^2.120.1",
     "@vercel/blob": "^1.1.1"
   },
