@@ -1,48 +1,191 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਂਦੇ ਹਾਸ਼ਮ ਫਿਰੋਜ਼ਪੁਰ</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8f2">
+    <meta name="description" content="ਗੁਰਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ, ਸਾਂਦੇ ਹਾਸ਼ਮ, ਫਿਰੋਜ਼ਪੁਰ — explore the sacred space, browse photographs and find directions.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="ਗੁਰਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ | Nirmal Kutiya Sahib">
+    <meta property="og:description" content="Explore Gurudwara Nirmal Kutiya in Sande Hasham, Firozpur, Punjab.">
+    <meta name="google-site-verification" content="RWUQgzFOOMeHNQ1Hkj5Tq7PUSGYFzjvkXj0p1hZpeSo" />
+    <!-- Primary English + Punjabi Title & Description -->
+    <title>Gurudwara Nirmal Kutia Sande Hasham Firozpur | ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਂਦੇ ਹਾਸ਼ਮ ਫਿਰੋਜ਼ਪੁਰ</title>
+    <link rel="icon" href="./assets/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="./src/output.css" rel="stylesheet">
+    <meta name="description" content="Official website of Gurudwara Nirmal Kutia, Sande Hasham, Firozpur (Punjab). View samagam updates, photo gallery, location details, and community sewa. ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਂਦੇ ਹਾਸ਼ਮ, ਫਿਰੋਜ਼ਪੁਰ।" />
+    <meta name="keywords" content="Gurudwara Nirmal Kutia, Nirmal Kutia Sande Hasham, Sande Hasham Firozpur, Nirmal Samparda, ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ, ਸਾਂਦੇ ਹਾਸ਼ਮ, ਫਿਰੋਜ਼ਪੁਰ" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nirmalkutiya.vercel.app/" />    
+    <!-- Open Graph / Social Sharing (WhatsApp, Facebook, Instagram) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nirmalkutiya.vercel.app/" />
+    <meta property="og:title" content="Gurudwara Nirmal Kutia Sande Hasham, Firozpur" />
+    <meta property="og:description" content="ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਂਦੇ ਹਾਸ਼ਮ ਫਿਰੋਜ਼ਪੁਰ — Events, Photo Gallery, and Location Details." />
+    <meta property="og:image" content="https://nirmalkutiya.vercel.app/assets/logo.png" />    
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gurudwara Nirmal Kutia Sande Hasham, Firozpur" />
+    <meta name="twitter:description" content="ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਂਦੇ ਹਾਸ਼ਮ ਫਿਰੋਜ਼ਪੁਰ — Events, Photo Gallery, and Location Details." />
+    <meta name="twitter:image" content="https://nirmalkutiya.vercel.app/assets/logo.png" />    
     <link href="./src/output.css" rel="stylesheet">
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <!-- Local Place Schema (Connects your site to Sande Hasham, Firozpur) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "PlaceOfWorship",
+        "name": "Gurudwara Nirmal Kutiya Sande Hasham",
+        "alternateName": "ਗੁਰੂਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਂਦੇ ਹਾਸ਼ਮ",
+        "url": "https://nirmalkutiya.vercel.app/",
+        "image": "https://nirmalkutiya.vercel.app/assets/logo.png",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sande Hasham",
+          "addressLocality": "Firozpur",
+          "addressRegion": "Punjab",
+          "postalCode": "152004",
+          "addressCountry": "IN"
+           },
+          "sameAs": [
+          "https://www.instagram.com/nirmalkutia.sandehasham",
+          "https://youtube.com/@nirmalkutiyasandehashamferozep"
+        ]
+     }
+     </script>
 </head>
 <body>
-    <header class="head">
-        <nav class="navbar">
-            <a href="/" class="home nav-item">
-                <img src="./assets/logo.png" alt="logo" class="logo">
+    <a class="skip-link" href="#main" data-en="Skip to content" data-pa="ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="./index.html" aria-label="Nirmal Kutiya Sahib home">
+                <img src="./assets/logo.png" alt="" width="56" height="56">
+                <span class="brand-copy">
+                    <strong lang="pa">ਨਿਰਮਲ ਕੁਟੀਆ</strong>
+                    <span>Sande Hasham · Firozpur</span>
+                </span>
             </a>
-            <button class="header-hamburg nav-item navmenu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </nav>
-        <div class="navmenu-box hide">
-            <ul class="navlinks">
-                <a href=""><li class="nav-item">More</li></a>
-                <a href=""><li class="nav-item">Donate</li></a>
-                <a href=""><li class="nav-item">Gallery</li></a>
-                <a href=""><li class="nav-item">Events</li></a>
-                <a href=""><li class="nav-item">About</li></a>
-            </ul>
+            <div class="header-controls">
+                <div class="language-switch" role="group" aria-label="Choose language">
+                    <button type="button" data-set-language="en" aria-pressed="true">EN</button>
+                    <button type="button" data-set-language="pa" aria-pressed="false" lang="pa">ਪੰਜਾਬੀ</button>
+                </div>
+                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a aria-current="page" href="./index.html" data-en="Home" data-pa="ਮੁੱਖ ਪੰਨਾ">Home</a>
+                <a href="./about.html" data-en="About" data-pa="ਸਾਡੇ ਬਾਰੇ">About</a>
+                <a href="./gallery.html" data-en="Gallery" data-pa="ਤਸਵੀਰਾਂ">Gallery</a>
+                <a href="./events.html" data-en="Samagams" data-pa="ਸਮਾਗਮ">Samagams</a>
+                <a href="./donations.html" data-en="Donations" data-pa="ਦਾਨ">Donations</a>
+                <a href="./contact.html" data-en="Visit" data-pa="ਦਰਸ਼ਨ">Visit</a>
+                <a class="developer-link" href="./admin.html" data-en="Developer" data-pa="ਡਿਵੈਲਪਰ">Developer</a>
+            </nav>
         </div>
     </header>
-    <main class="main-box">
-        <section class="hero">
-            <img class="hero-img" src="./assets/pic4.jpeg" alt="gurudwarasahib-picture">
-            <div class="main-text">
-                <h1>ਗੁਰਦੁਆਰਾ<br>ਨਿਰਮਲ ਕੁਟੀਆ</h1>
-                <h3>ਸਾਂਦੇ ਹਾਸ਼ਮ ਫਿਰੋਜ਼ਪੁਰ</h3>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-photo">
+                <img src="./assets/pic4.jpeg" alt="" fetchpriority="high">
+            </div>
+            <div class="hero-shade"></div>
+            <div class="container hero-content">
+                <p class="eyebrow eyebrow-light" data-en="Sande Hasham · Firozpur, Punjab" data-pa="ਸਾਂਦੇ ਹਾਸ਼ਮ · ਫਿਰੋਜ਼ਪੁਰ, ਪੰਜਾਬ">Sande Hasham · Firozpur, Punjab</p>
+                <h1 id="hero-title"><span data-en="Gurudwara" data-pa="ਗੁਰਦੁਆਰਾ">Gurudwara</span><br><span data-en="Nirmal Kutiya" data-pa="ਨਿਰਮਲ ਕੁਟੀਆ">Nirmal Kutiya</span></h1>
+                <p class="hero-subtitle" data-en="Gurudwara Nirmal Kutiya Sahib" data-pa="ਗੁਰਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਹਿਬ">Gurudwara Nirmal Kutiya Sahib</p>
+                <p class="hero-description" data-en="A place for prayer, reflection and sangat in Sande Hasham, Firozpur." data-pa="ਸਾਂਦੇ ਹਾਸ਼ਮ, ਫਿਰੋਜ਼ਪੁਰ ਵਿੱਚ ਅਰਦਾਸ, ਸਿਮਰਨ ਅਤੇ ਸੰਗਤ ਲਈ ਪਵਿੱਤਰ ਅਸਥਾਨ।">A place for prayer, reflection and sangat in Sande Hasham, Firozpur.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="./contact.html#directions"><span data-en="Plan your visit" data-pa="ਦਰਸ਼ਨ ਦੀ ਯੋਜਨਾ ਬਣਾਓ">Plan your visit</span> <span aria-hidden="true">↗</span></a>
+                    <a class="button button-ghost" href="./gallery.html" data-en="Explore photographs" data-pa="ਤਸਵੀਰਾਂ ਵੇਖੋ">Explore photographs</a>
+                </div>
+            </div>
+            <a class="hero-scroll" href="#welcome" aria-label="Scroll to welcome section"><span></span></a>
+        </section>
+
+        <section class="welcome section-pad" id="welcome">
+            <div class="container welcome-grid">
+                <div>
+                    <p class="eyebrow" data-en="Welcome" data-pa="ਜੀ ਆਇਆਂ ਨੂੰ">Welcome</p>
+                    <h2 data-en="A space for sangat, reflection and seva." data-pa="ਸੰਗਤ, ਸਿਮਰਨ ਅਤੇ ਸੇਵਾ ਦਾ ਅਸਥਾਨ।">A space for sangat, reflection and seva.</h2>
+                </div>
+                <div class="welcome-copy">
+                    <p data-en="Welcome to Gurudwara Nirmal Kutiya Sahib. Located in Sande Hasham, Firozpur, this website is a place to discover the Gurudwara and explore photographs of the site and its sangat." data-pa="ਗੁਰਦੁਆਰਾ ਨਿਰਮਲ ਕੁਟੀਆ ਸਾਹਿਬ ਜੀ ਆਇਆਂ ਨੂੰ। ਇਹ ਵੈੱਬਸਾਈਟ ਸਾਂਦੇ ਹਾਸ਼ਮ, ਫਿਰੋਜ਼ਪੁਰ ਵਿਖੇ ਗੁਰਦੁਆਰਾ ਸਾਹਿਬ ਅਤੇ ਸੰਗਤ ਦੀਆਂ ਤਸਵੀਰਾਂ ਨਾਲ ਜਾਣ-ਪਛਾਣ ਕਰਵਾਉਂਦੀ ਹੈ।">Welcome to Gurudwara Nirmal Kutiya Sahib. Located in Sande Hasham, Firozpur, this website is a place to discover the Gurudwara and explore photographs of the site and its sangat.</p>
+                    <a class="text-link" href="./about.html"><span data-en="Learn about Nirmal Kutiya" data-pa="ਨਿਰਮਲ ਕੁਟੀਆ ਬਾਰੇ ਜਾਣੋ">Learn about Nirmal Kutiya</span> <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-preview section-pad" aria-labelledby="gallery-title">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow" data-en="Photo gallery" data-pa="ਤਸਵੀਰਾਂ">Photo gallery</p>
+                        <h2 id="gallery-title" data-en="A glimpse of Nirmal Kutiya" data-pa="ਨਿਰਮਲ ਕੁਟੀਆ ਦੀ ਇੱਕ ਝਲਕ">A glimpse of Nirmal Kutiya</h2>
+                    </div>
+                    <a class="text-link desktop-link" href="./gallery.html"><span data-en="View all photographs" data-pa="ਸਾਰੀਆਂ ਤਸਵੀਰਾਂ ਵੇਖੋ">View all photographs</span> <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="preview-grid">
+                    <a class="preview-card preview-card-large" href="./gallery.html" aria-label="Explore photographs of Darbar Sahib">
+                        <img src="./assets/pic2.jpeg" alt="Decorated interior of Darbar Sahib at Nirmal Kutiya" loading="lazy">
+                        <span class="preview-caption"><span>ਦਰਬਾਰ ਸਾਹਿਬ</span><strong>Darbar Sahib</strong></span>
+                    </a>
+                    <a class="preview-card" href="./gallery.html" aria-label="Explore photographs of Baba Ji">
+                        <img src="./assets/babaji1.jpeg" alt="Baba Ji at Nirmal Kutiya" loading="lazy">
+                        <span class="preview-caption"><span>ਬਾਬਾ ਜੀ</span><strong>Baba Ji</strong></span>
+                    </a>
+                    <a class="preview-card" href="./gallery.html" aria-label="Explore more photographs of Nirmal Kutiya">
+                        <img src="./assets/pic3.jpeg" alt="A view inside Darbar Sahib at Nirmal Kutiya" loading="lazy">
+                        <span class="preview-caption"><span>ਨਿਰਮਲ ਕੁਟੀਆ</span><strong>Inside the Gurudwara</strong></span>
+                    </a>
+                </div>
+                <a class="text-link mobile-link" href="./gallery.html"><span data-en="View all photographs" data-pa="ਸਾਰੀਆਂ ਤਸਵੀਰਾਂ ਵੇਖੋ">View all photographs</span> <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <section class="visit-banner" aria-labelledby="visit-title">
+            <div class="container visit-banner-inner">
+                <div>
+                    <p class="eyebrow eyebrow-light" data-en="All are welcome" data-pa="ਸਭ ਦਾ ਸਵਾਗਤ ਹੈ">All are welcome</p>
+                    <h2 id="visit-title" data-en="Find your way to Nirmal Kutiya." data-pa="ਨਿਰਮਲ ਕੁਟੀਆ ਤੱਕ ਪਹੁੰਚੋ।">Find your way to Nirmal Kutiya.</h2>
+                    <p>Sande Hasham, Firozpur, Punjab, India</p>
+                </div>
+                <a class="button button-light" href="./contact.html#directions"><span data-en="Get directions" data-pa="ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼">Get directions</span> <span aria-hidden="true">↗</span></a>
             </div>
         </section>
     </main>
-    <footer>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="./index.html">
+                <img src="./assets/logo.png" alt="" width="48" height="48" loading="lazy">
+                <span class="brand-copy"><strong lang="pa">ਨਿਰਮਲ ਕੁਟੀਆ</strong><span>Sande Hasham · Firozpur</span></span>
+            </a>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="./about.html" data-en="About" data-pa="ਸਾਡੇ ਬਾਰੇ">About</a>
+                <a href="./gallery.html" data-en="Gallery" data-pa="ਤਸਵੀਰਾਂ">Gallery</a>
+                <a href="./events.html" data-en="Samagams" data-pa="ਸਮਾਗਮ">Samagams</a>
+                <a href="./donations.html" data-en="Donations" data-pa="ਦਾਨ">Donations</a>
+                <a href="./contact.html" data-en="Visit" data-pa="ਦਰਸ਼ਨ">Visit</a>
+            </nav>
+            <nav class="footer-socials" aria-label="Social media">
+                <a href="https://www.instagram.com/nirmalkutia.sandehasham/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nirmalkutia.sandehasham"><span>Instagram</span><strong>@nirmalkutia.sandehasham</strong></a>
+                <a href="https://www.youtube.com/@nirmalkutiyasandehashamferozep" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nirmalkutiyasandehashamferozep"><span>YouTube</span><strong>@nirmalkutiyasandehashamferozep</strong></a>
+            </nav>
+            <p class="footer-note">© <span data-current-year>2026</span> Gurudwara Nirmal Kutiya Sahib</p>
+        </div>
     </footer>
-    <script src="./js/main.js"></script>
+    <script src="./js/main.js" defer></script>
 </body>
 </html>
