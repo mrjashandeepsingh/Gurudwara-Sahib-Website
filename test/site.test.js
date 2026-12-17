@@ -128,6 +128,11 @@ test("admin content, authentication, and event expiration work over HTTP", async
   }
 
   try {
+    const rewrittenHealth = await request("/api/index?__nk_route=health");
+    const rewrittenHealthBody = await rewrittenHealth.json();
+    assert.equal(rewrittenHealth.status, 200);
+    assert.equal(rewrittenHealthBody.database, "sqlite");
+
     const login = await request("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

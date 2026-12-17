@@ -36,7 +36,7 @@ function loadLocalEnvironment() {
 }
 
 loadLocalEnvironment();
-const apiHandler = require("./api/[...path].js");
+const apiHandler = require("./api/index.js");
 
 function resolveStaticPath(pathname) {
   let decoded;

@@ -1,6 +1,20 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/index?__nk_route=health" },
+    { "source": "/api/cron/cleanup", "destination": "/api/index?__nk_route=cron/cleanup" },
+    { "source": "/api/events/active", "destination": "/api/index?__nk_route=events/active" },
+    { "source": "/api/events", "destination": "/api/index?__nk_route=events" },
+    { "source": "/api/photos", "destination": "/api/index?__nk_route=photos" },
+    { "source": "/api/auth/login", "destination": "/api/index?__nk_route=auth/login" },
+    { "source": "/api/auth/session", "destination": "/api/index?__nk_route=auth/session" },
+    { "source": "/api/auth/logout", "destination": "/api/index?__nk_route=auth/logout" },
+    { "source": "/api/admin/photos/:id", "destination": "/api/index?__nk_route=admin/photos/:id" },
+    { "source": "/api/admin/events/:id", "destination": "/api/index?__nk_route=admin/events/:id" },
+    { "source": "/api/admin/photos", "destination": "/api/index?__nk_route=admin/photos" },
+    { "source": "/api/admin/events", "destination": "/api/index?__nk_route=admin/events" }
+  ],
   "crons": [
     {
       "path": "/api/cron/cleanup",

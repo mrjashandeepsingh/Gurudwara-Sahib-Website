@@ -37,7 +37,7 @@ git commit -m "Connect Supabase and improve samagam admin"
 git push origin <your-branch>
 ```
 
-In Vercel, import the GitHub repository, use the **Other** framework preset, and configure the environment variables above. `vercel.json` runs `npm run build` to compile the CSS and publishes the project root; Vercel discovers the Node API function in `api/`. Pushes to the connected branch trigger deployments automatically. Vercel starts API functions on requests—`npm start` is only for local development and should not be configured as a long-running production server command.
+In Vercel, import the GitHub repository, use the **Other** framework preset, and configure the environment variables above. `vercel.json` runs `npm run build` to compile the CSS and publishes the project root; its rewrites send API paths to the shared Node function in `api/index.js`. Pushes to the connected branch trigger deployments automatically. Vercel starts API functions on requests—`npm start` is only for local development and should not be configured as a long-running production server command.
 
 Expired samagams and their posters are deleted on the first event API request after their end time. The Vercel cron is a daily fallback compatible with Hobby deployments; Pro can use a per-minute schedule by changing the cron expression in `vercel.json`.
 
