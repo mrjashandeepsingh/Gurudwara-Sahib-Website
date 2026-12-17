@@ -15,8 +15,12 @@ const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCA
 
 test("samagam page renders uploaded events without a hard-coded poster", async () => {
   const page = await fs.readFile(path.join(__dirname, "..", "events.html"), "utf8");
+  const script = await fs.readFile(path.join(__dirname, "..", "js", "main.js"), "utf8");
+  const styles = await fs.readFile(path.join(__dirname, "..", "src", "input.css"), "utf8");
   assert.match(page, /id="samagam-list"/);
   assert.doesNotMatch(page, /assets\/event1\.jpeg/);
+  assert.match(script, /content\.classList\.add\("has-poster"\)/);
+  assert.match(styles, /@media \(min-width: 768px\)[\s\S]*?grid-template-areas:[\s\S]*?"status poster"[\s\S]*?"actions poster"/);
 });
 
 test("gallery starts with photo bundles and opens a horizontal photo strip", async () => {

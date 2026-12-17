@@ -555,6 +555,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.setAttribute("aria-label", currentLanguage === "pa" ? "ਸਮਾਗਮ ਦੀ ਸੂਚਨਾ" : "Samagam announcement");
     const content = document.createElement("div");
     content.className = "event-notice-content";
+    if (event.poster_url) content.classList.add("has-poster");
     const closeButton = document.createElement("button");
     closeButton.className = "event-notice-close";
     closeButton.type = "button";
