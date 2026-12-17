@@ -27,6 +27,32 @@ document.addEventListener("DOMContentLoaded", () => {
     element.dataset.state = state;
   }
 
+  function getErrorMessage(error) {
+    if (typeof error === "string" && error.trim()) return error;
+    if (error && typeof error.message === "string" && error.message.trim()) return error.message;
+    return localized(
+      "An unexpected error occurred. Check the Vercel function logs for details.",
+      "ਅਣਕਿਆਸੀ ਗਲਤੀ ਆਈ। ਵੇਰਵਿਆਂ ਲਈ Vercel ਫੰਕਸ਼ਨ ਲੌਗ ਵੇਖੋ।",
+    );
+  }
+
+  function getApiErrorMessage(payload, status) {
+    const detail = payload && typeof payload === "object" ? payload.error : null;
+    const messages = [
+      typeof detail === "string" ? detail : "",
+      detail && typeof detail.message === "string" ? detail.message : "",
+      detail && typeof detail.error_description === "string" ? detail.error_description : "",
+      detail && typeof detail.error === "string" ? detail.error : "",
+      payload && typeof payload.message === "string" ? payload.message : "",
+    ];
+    const message = messages.find((candidate) => candidate.trim());
+    if (message) return message;
+    return localized(
+      `The request failed (${status}). Check the Vercel function logs for details.`,
+      `ਬੇਨਤੀ ਅਸਫਲ ਹੋਈ (${status})। ਵੇਰਵਿਆਂ ਲਈ Vercel ਫੰਕਸ਼ਨ ਲੌਗ ਵੇਖੋ।`,
+    );
+  }
+
   async function apiRequest(url, options = {}) {
     const response = await fetch(url, {
       ...options,
@@ -53,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "ਡਿਵੈਲਪਰ API ਤੋਂ ਗਲਤ ਜਵਾਬ ਮਿਲਿਆ। ਪ੍ਰੋਜੈਕਟ ਨੂੰ `npm start` ਨਾਲ ਮੁੜ ਚਲਾਓ।",
       ));
     }
-    if (!response.ok) throw new Error(payload.error || `Request failed (${response.status}).`);
+    if (!response.ok) throw new Error(getApiErrorMessage(payload, response.status));
     return payload;
   }
 
@@ -87,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
         removeButton.disabled = false;
         setMessage(
           type === "photos" ? photoMessage : eventMessage,
-          error.message,
+          getErrorMessage(error),
           "error",
         );
       }
@@ -118,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
         eventList.append(empty);
       }
     } catch (error) {
-      setMessage(photoMessage, error.message, "error");
+      setMessage(photoMessage, getErrorMessage(error), "error");
     }
   }
 
@@ -131,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await loadAdminLists();
       return true;
     } catch (error) {
-      setMessage(loginMessage, error.message, "error");
+      setMessage(loginMessage, getErrorMessage(error), "error");
       return false;
     }
   }
@@ -168,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
       loginDialog.close();
       await loadAdminLists();
     } catch (error) {
-      setMessage(loginMessage, error.message, "error");
+      setMessage(loginMessage, getErrorMessage(error), "error");
       loginForm.elements.code.focus();
     } finally {
       if (submitButton) submitButton.disabled = false;
@@ -198,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setMessage(photoMessage, localized("Photo added to the gallery.", "ਤਸਵੀਰ ਗੈਲਰੀ ਵਿੱਚ ਜੋੜ ਦਿੱਤੀ ਗਈ ਹੈ।"), "success");
       await loadAdminLists();
     } catch (error) {
-      setMessage(photoMessage, error.message, "error");
+      setMessage(photoMessage, getErrorMessage(error), "error");
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
@@ -233,7 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setMessage(eventMessage, localized("Samagam published.", "ਸਮਾਗਮ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।"), "success");
       await loadAdminLists();
     } catch (error) {
-      setMessage(eventMessage, error.message, "error");
+      setMessage(eventMessage, getErrorMessage(error), "error");
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
@@ -247,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
       loginDialog.showModal();
       loginForm.elements.code.focus();
     } catch (error) {
-      setMessage(loginMessage, error.message, "error");
+      setMessage(loginMessage, getErrorMessage(error), "error");
     }
   });
 
