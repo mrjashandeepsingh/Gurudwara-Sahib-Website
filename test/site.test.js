@@ -23,6 +23,20 @@ test("samagam page renders uploaded events without a hard-coded poster", async (
   assert.match(styles, /@media \(min-width: 768px\)[\s\S]*?grid-template-areas:[\s\S]*?"status poster"[\s\S]*?"actions poster"/);
 });
 
+test("homepage links visitors directly to samagams, donations, and directions", async () => {
+  const page = await fs.readFile(path.join(__dirname, "..", "index.html"), "utf8");
+  for (const [href, heading] of [
+    ["./events.html", "Gather with the sangat."],
+    ["./donations.html", "Support the seva."],
+    ["./contact.html#directions", "Plan a peaceful visit."],
+  ]) {
+    const link = page.match(new RegExp(`<a class="journey-card" href="${href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">([\\s\\S]*?)<\\/a>`));
+    assert.ok(link, `homepage should link to ${href}`);
+    assert.ok(link[1].includes(heading), `homepage link to ${href} should explain its destination`);
+    assert.match(link[1], /data-pa="[^"]+"/, `homepage link to ${href} should include Punjabi text`);
+  }
+});
+
 test("gallery starts with photo bundles and opens a horizontal photo strip", async () => {
   const page = await fs.readFile(path.join(__dirname, "..", "gallery.html"), "utf8");
   const admin = await fs.readFile(path.join(__dirname, "..", "admin.html"), "utf8");
