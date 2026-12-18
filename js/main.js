@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let previousGalleryGroupButton = null;
   let previouslyFocusedPhoto = null;
   let eventRefreshTimer;
-  let currentLanguage = "en";
+  let currentLanguage = "pa";
 
   function applyLanguage(language, persist = true) {
     currentLanguage = language === "pa" ? "pa" : "en";
